@@ -210,12 +210,10 @@ window-rule {
 }
 
 window-rule {
-    match title="footfloat"
+    match app-id="kittyfloat"
     open-floating true
-    min-width 1800
-    max-width 1800
-    min-height 1200
-    max-height 1200
+    default-column-width { fixed 1800; }
+    default-window-height { fixed 1200; }
 }
 
 window-rule {
@@ -227,7 +225,7 @@ binds {
     Mod+F1 { show-hotkey-overlay; }
 
     Mod+T { spawn "kitty"; }
-    Mod+Y { spawn "foot" "-T" "footfloat"; }
+    Mod+Shift+T { spawn "kitty" "--class" "kittyfloat" "-o" "remember_window_size=no"; }
     Mod+R { spawn "fuzzel"; }
     Mod+X { spawn "env" "DISPLAY=:0" "fuzzel"; }
     Mod+B { spawn "appimage-run" "/home/saegl/bin/zen-x86_64.AppImage"; }
@@ -336,7 +334,6 @@ binds {
     Mod+Shift+9 { move-column-to-workspace 9; }
 
     Mod+Tab { focus-workspace-previous; }
-    Mod+V { toggle-window-floating; }
 
 
     Mod+Comma  { consume-window-into-column; }
@@ -344,8 +341,10 @@ binds {
 
     Mod+P { switch-preset-column-width; }
     Mod+Shift+R { reset-window-height; }
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+P { maximize-column; }
+    Mod+F { toggle-window-floating; }
+    Mod+Shift+M { fullscreen-window; }
+    Mod+Shift+F { switch-focus-between-floating-and-tiling; }
     Mod+M { maximize-window-to-edges; }
 
     // Finer width adjustments.
@@ -377,10 +376,6 @@ binds {
 
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+Q { quit; }
-
-    // Powers off the monitors. To turn them back on, do any input like
-    // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
 }
 
 
