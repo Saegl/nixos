@@ -778,7 +778,7 @@
     quodlibet # minimalistic audio player (python powered)
     # obs-studio # streamer tools (broadcast yourself)
     # lmms # music composing (free FL Studio)
-    # blender # 3D everything (also makes donuts)
+    blender # 3D everything (also makes donuts)
     audacity # audio editor (cut and paste sounds)
     # godot_4_7 # game engine (open source unity)
     # apksigner # sign android apps
