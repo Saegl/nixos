@@ -6,10 +6,9 @@ sw:
 clean:
     nh clean all
 
-# Update flake inputs
-up:
-    nix flake update --commit-lock-file --impure \
-        --override-input nixpkgs github:NixOS/nixpkgs/$(curl -L https://channels.nixos.org/nixpkgs-unstable/git-revision)
+# Update flake inputs to the newest nixpkgs whose closure is fully cached (CUDA included)
+up *args:
+    bin/flake_up.sh {{args}}
 
 # Repoint volta shims to the stable system path (run after upgrading volta)
 fixup:
