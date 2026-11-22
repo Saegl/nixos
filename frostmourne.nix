@@ -559,6 +559,8 @@
   # See https://github.com/sodiboo/niri-flake/issues/509
   systemd.user.services.xdg-desktop-portal = {
     after = ["xdg-desktop-autostart.target"];
+    # GLib hides apps whose TryExec isn't on PATH (Telegram), leaving OpenURI with "No Apps Available"
+    path = ["/run/current-system/sw"];
   };
   systemd.user.services.xdg-desktop-portal-gtk = {
     after = ["xdg-desktop-autostart.target"];
