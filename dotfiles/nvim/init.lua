@@ -137,6 +137,10 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold', 'TermLeav
 -- Colorscheme, ':Theme' or <leader>sC to switch, see lua/theme.lua
 require('theme')
 
+if vim.g.neovide then
+    vim.o.guifont = 'Maple Mono NF:h18'
+end
+
 ---------- 3_KEYMAPS
 -- Move lines up and down in visual selection
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")

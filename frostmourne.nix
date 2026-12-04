@@ -814,7 +814,7 @@
     vis # Neovim without vimscript
     tree-sitter # we now need this for neovim
     # zed-editor # rust GUI text editor (VSCode + Vim)
-    # neovide # smooth GUI for neovim (animations go brrr)
+    neovide # smooth GUI for neovim (animations go brrr)
     # hugo # static site generator (for your blog nobody reads)
     mdbook # markdown -> book/site, live preview (`mdbook serve --open`)
     mdbook-mermaid # mermaid graphs for mdbook (the thing grip couldn't do)
