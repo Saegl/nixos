@@ -58,7 +58,7 @@ if status is-interactive;
     # dotlink ~/.config/foot/foot.ini "$DOTFILES/foot/foot.ini"
     dotlink ~/.config/foot "$DOTFILES/foot"
     dotlink ~/.config/kitty/kitty.conf "$DOTFILES/kitty/kitty.conf"
-    dotlink ~/.config/kitty/startup.conf "$DOTFILES/kitty/startup.conf"
+    dotlink ~/.config/kitty/finflow.conf "$DOTFILES/kitty/finflow.conf"
     dotlink ~/.config/kitty/machineplay.conf "$DOTFILES/kitty/machineplay.conf"
     dotlink ~/.config/yazi/yazi.toml "$DOTFILES/yazi/yazi.toml"
     dotlink ~/.config/fish/conf.d/init.fish "$DOTFILES/fish/init.fish"

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Kitty Finflow Workspace
 Comment=Start Kitty with multiple project tabs
-Exec=kitty --session startup.conf
+Exec=kitty --session finflow.conf
 Icon=kitty
 Terminal=false
 Type=Application
