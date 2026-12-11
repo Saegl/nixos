@@ -862,7 +862,7 @@
     bruno # API testing (postman alternative)
     # insomnia # API testing (another alternative)
     redis # in-memory key-value store (fast cache)
-    postgresql_14 # SQL database (the good one)
+    # postgresql_14 # SQL database (the good one)
     mongosh # mongodb shell
     # mongodb-6_0 # EOL (end of life)
     mongodb-7_0 # NoSQL database (schema? what schema?)
