@@ -291,7 +291,7 @@
   };
 
   programs.zoxide.enable = true; # Fuzzy finder between dirs with "z"
-  programs.yazi.enable = true; # file manager
+  # programs.yazi.enable = true; # file manager
 
   programs.direnv = {
     enable = true;
@@ -710,7 +710,7 @@
     tmux # terminal multiplexer (many terminals in one)
     tlrc # "man" but shorter, fork of "tldr"
     file # get file info
-    typioca # touch typing practice (for when typeracer.com is down)
+    # typioca # touch typing practice (for when typeracer.com is down)
     exiftool # metadata of file, more for images
     ripgrep # "grep" but faster (rip grep's performance)
     lazygit
