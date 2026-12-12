@@ -727,7 +727,7 @@
     btop # general purpose (htop but beautiful)
     iotop # monitor disk usage
     nethogs # monitor network usage (who's eating bandwidth)
-    nvtopPackages.nvidia # GPU monitor
+    nvtop # GPU monitor
     batmon # battery monitor
     powertop # battery monitor 2: electric boogaloo
     lm_sensors # type "sensors" to see cpu, gpu temps
