@@ -60,6 +60,14 @@
     {device = "/dev/disk/by-uuid/d33cb675-34b1-4054-a9a0-4cd9e50833b5";}
   ];
 
+  # Compressed swap in RAM, used before the disk partition above (higher priority):
+  # swapping to nvme under memory pressure froze the whole desktop
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+  boot.kernel.sysctl."vm.swappiness" = 180; # zram is cheap: swap to it before dropping file cache
+
   ##############################################################################
   # HARDWARE
   ##############################################################################
@@ -505,6 +513,15 @@
   };
   # Manual start only: `sudo systemctl start minidlna` / `stop`
   systemd.services.minidlna.wantedBy = lib.mkForce [];
+
+  # Kill the biggest process before memory runs out instead of thrashing; notifies
+  # with what it killed. Kills one process, unlike systemd-oomd's whole scope
+  services.earlyoom = {
+    enable = true;
+    enableNotifications = true;
+    freeSwapThreshold = 20; # act before the disk swap fills
+    extraArgs = ["--prefer" "^(rust-analyzer|helium)$" "--avoid" "^(mini|niri)$"];
+  };
 
   # Desktop services
   services.gnome.gnome-keyring.enable = true; # Maybe does something for mongodb-compass
