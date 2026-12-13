@@ -563,7 +563,12 @@ local servers = {
     },
     -- pyrefly = {},
     ruff = {},
-    rust_analyzer = {},
+    rust_analyzer = {
+        settings = {
+            -- own watcher skips target/; nvim's inotifywait races on build.rs temp dirs
+            ['rust-analyzer'] = { files = { watcher = 'server' } },
+        },
+    },
     nixd = {},
     clangd = {},
     marksman = {},
