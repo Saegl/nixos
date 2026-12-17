@@ -359,11 +359,38 @@ vim.keymap.set('n', '<leader>r', rerun, { desc = 'Re-run last runner command' })
 vim.keymap.set('n', '<leader>R', function() runner:toggle() end, { desc = 'Toggle runner terminal' })
 
 ---------- 7_TREESITTER
+-- Anemone: a local grammar in ~/projects/anemone. Its queries are linked, so edits to them
+-- show up on reopening a file; after changing grammar.js, run `:TSUpdate anemone`.
+vim.filetype.add({ extension = { an = 'anemone' } })
+vim.api.nvim_create_autocmd('User', {
+    pattern = 'TSUpdate',
+    callback = function()
+        require('nvim-treesitter.parsers').anemone = {
+            install_info = {
+                path = '~/projects/anemone/tree-sitter-anemone',
+                generate = true,
+                generate_from_json = false,
+                queries = 'queries',
+            },
+        }
+    end,
+})
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'anemone',
+    callback = function()
+        vim.bo.commentstring = '# %s'
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.opt_local.foldmethod = 'expr'
+        vim.opt_local.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.opt_local.foldlevel = 99
+    end,
+})
+
 require('nvim-treesitter').install({
     "python", "lua", "javascript", "typescript", "tsx", "rust", "go",
     "c", "cpp", "bash", "json", "yaml", "markdown", "nix", "just",
     "html", "css", "toml", "gdscript", "java", "dart", "sql",
-    "cmake", "swift", "kotlin", "ruby", "elixir", "vim",
+    "cmake", "swift", "kotlin", "ruby", "elixir", "vim", "anemone",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
