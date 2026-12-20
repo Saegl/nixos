@@ -382,6 +382,7 @@
     dbus
     krb5
     mesa
+    libgbm
     nspr
     nss
     openssl
